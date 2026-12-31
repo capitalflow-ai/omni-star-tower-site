@@ -1,0 +1,10 @@
+/*
+  Cache-Control: public, max-age=0, s-maxage=300, stale-while-revalidate=86400
+  X-OST-Routing: edge-primary-internal-backup
+  X-OST-Power: ultra-low-power-idle
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/index.html
+  Cache-Control: public, max-age=0, s-maxage=60, stale-while-revalidate=3600
