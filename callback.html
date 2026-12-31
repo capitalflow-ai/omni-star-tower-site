@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Omni Star Tower Bridge — OAuth Callback</title>
+  <style>
+    body { margin:0; font-family: Inter, system-ui, sans-serif; background:#0b1020; color:#f5f7fb; display:flex; min-height:100vh; align-items:center; justify-content:center; }
+    .card { max-width: 720px; background:#141a2e; border:1px solid rgba(255,255,255,.12); border-radius:12px; padding:24px; margin:20px; }
+    code { background:#0b1020; padding:2px 6px; border-radius:4px; }
+    .fee { color:#f6d36a; font-weight:700; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Omni Star Tower Bridge</h1>
+    <p>OAuth callback received. You can close this tab and return to Firefox.</p>
+    <p id="status">Processing token...</p>
+    <hr style="border-color:rgba(255,255,255,.1)">
+    <p><strong>Unified UHS:</strong> active. Open free trade of work/resources. Goodcoin A/R <span class="fee">1% across the board</span>.</p>
+  </div>
+  <script>
+    (function() {
+      const hash = new URLSearchParams(window.location.hash.substring(1));
+      const token = hash.get('access_token');
+      const provider = hash.get('provider') || 'unknown';
+      const status = document.getElementById('status');
+      if (token) {
+        status.textContent = `Connected provider: ${provider}. Token received (store securely in extension).`;
+      } else {
+        status.textContent = 'No access token found in callback URL. If you opened this manually, that is expected.';
+      }
+    })();
+  </script>
+</body>
+</html>
