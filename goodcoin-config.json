@@ -1,0 +1,6 @@
+{
+  "saleAddress": "",
+  "startingPriceUsd": "5.68",
+  "testEthPerUsd": "0.0001",
+  "rpcUrl": "https://ethereum-sepolia-rpc.publicnode.com"
+}

@@ -3,84 +3,483 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Omni Star Tower — Unified UHS Mesh</title>
+  <meta name="theme-color" content="#090d18">
+  <meta name="description" content="Capital Flow AI connects transparent AI services, verifiable data, and open digital systems.">
+  <title>Capital Flow AI — Open Infrastructure</title>
   <style>
-    body { margin:0; font-family: Inter, system-ui, sans-serif; background:#0b1020; color:#f5f7fb; }
-    .wrap { max-width: 980px; margin: 0 auto; padding: 40px 20px; }
-    .card { background:#141a2e; border:1px solid rgba(255,255,255,.12); border-radius:12px; padding:24px; margin:16px 0; }
-    .badge { display:inline-block; padding:4px 10px; border-radius:999px; background:#1f8f5f; font-size:12px; font-weight:700; }
-    h1 { margin:0 0 8px; }
-    a { color:#7cc7ff; }
-    ul { line-height:1.8; }
-    .fee { color:#f6d36a; font-weight:700; }
+    :root {
+      color-scheme: dark;
+      --bg: #090d18;
+      --surface: #111827;
+      --surface-raised: #151f31;
+      --line: rgba(191, 208, 235, .13);
+      --text: #f4f7fb;
+      --muted: #a7b3c5;
+      --soft: #d3dbea;
+      --blue: #79baff;
+      --mint: #73e0c0;
+      --gold: #f1c979;
+      --radius: 22px;
+      --content: 1160px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 82% 4%, rgba(52, 97, 180, .2), transparent 34rem),
+        radial-gradient(ellipse at 6% 34%, rgba(33, 138, 126, .12), transparent 28rem),
+        var(--bg);
+      color: var(--text);
+      font: 16px/1.6 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid var(--mint);
+      outline-offset: 4px;
+    }
+    .shell { width: min(var(--content), calc(100% - 44px)); margin-inline: auto; }
+    .site-header {
+      position: sticky;
+      z-index: 5;
+      top: 0;
+      border-bottom: 1px solid rgba(191, 208, 235, .09);
+      background: rgba(9, 13, 24, .86);
+      backdrop-filter: blur(18px);
+    }
+    .header-inner {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 750;
+      letter-spacing: -.025em;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(121, 186, 255, .45);
+      border-radius: 11px;
+      background: linear-gradient(145deg, rgba(121, 186, 255, .22), rgba(115, 224, 192, .1));
+      color: var(--blue);
+      font-size: 17px;
+      font-weight: 800;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .nav a { text-decoration: none; transition: color .18s ease; }
+    .nav a:hover { color: var(--text); }
+    .nav .nav-cta {
+      padding: 9px 14px;
+      border: 1px solid rgba(121, 186, 255, .38);
+      border-radius: 999px;
+      color: var(--text);
+    }
+    .price-ticker { padding: 10px 0; border-bottom: 1px solid rgba(241, 201, 121, .25); background: rgba(241, 201, 121, .07); font-size: 13px; }
+    .price-ticker .shell { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+    .ticker-price { color: var(--gold); font-size: 17px; }
+    .ticker-note { color: var(--muted); font-size: 11px; }
+    .hero { padding: 82px 0 64px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(340px, .92fr);
+      gap: clamp(32px, 6vw, 78px);
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 20px;
+      color: var(--mint);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+      content: "";
+      box-shadow: 0 0 14px currentColor;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      max-width: 700px;
+      margin-bottom: 20px;
+      font-size: clamp(46px, 7vw, 76px);
+      line-height: .99;
+      letter-spacing: -.065em;
+    }
+    h1 .accent {
+      background: linear-gradient(100deg, #9acaff 10%, #81e3d0 78%);
+      background-clip: text;
+      color: transparent;
+    }
+    .hero-copy {
+      max-width: 600px;
+      color: var(--muted);
+      font-size: clamp(17px, 2vw, 19px);
+      line-height: 1.65;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 30px 0 18px; }
+    .button {
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 17px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 750;
+      text-decoration: none;
+      transition: transform .18s ease, border-color .18s ease, background .18s ease;
+    }
+    .button:hover { transform: translateY(-2px); border-color: rgba(121, 186, 255, .5); }
+    .button-primary {
+      border-color: transparent;
+      background: linear-gradient(110deg, #438be0, #3cbca7);
+      color: #06121a;
+    }
+    .button-primary:hover { background: linear-gradient(110deg, #66a8f4, #5bd6bc); }
+    .hero-note { color: #8290a4; font-size: 12px; }
+    .exchange-window {
+      position: relative;
+      overflow: hidden;
+      padding: 24px;
+      border: 1px solid rgba(241, 201, 121, .35);
+      border-radius: 24px;
+      background:
+        radial-gradient(ellipse at 95% 0%, rgba(241, 201, 121, .12), transparent 17rem),
+        linear-gradient(155deg, rgba(27, 35, 51, .98), rgba(15, 23, 37, .98));
+      box-shadow: 0 26px 90px rgba(0, 0, 0, .35), inset 0 1px rgba(255,255,255,.04);
+    }
+    .exchange-window::after {
+      position: absolute;
+      right: -72px;
+      bottom: 76px;
+      width: 230px;
+      height: 230px;
+      border: 1px solid rgba(241, 201, 121, .08);
+      border-radius: 50%;
+      box-shadow: 0 0 0 22px rgba(241, 201, 121, .025), 0 0 0 46px rgba(241, 201, 121, .018);
+      content: "";
+      pointer-events: none;
+    }
+    .exchange-top, .section-top, .exchange-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+    .exchange-label { color: var(--gold); font-size: 10px; font-weight: 850; letter-spacing: .17em; }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 9px;
+      border: 1px solid rgba(241, 201, 121, .28);
+      border-radius: 999px;
+      background: rgba(241, 201, 121, .08);
+      color: #f3d89f;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .status-pill::before { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); content: ""; }
+    .coin-lockup { display: flex; align-items: center; gap: 15px; margin: 28px 0 12px; }
+    .coin-mark {
+      width: 54px;
+      height: 54px;
+      display: grid;
+      flex: 0 0 auto;
+      place-items: center;
+      border: 1px solid rgba(241, 201, 121, .5);
+      border-radius: 17px;
+      background: linear-gradient(145deg, rgba(241, 201, 121, .2), rgba(241, 201, 121, .04));
+      color: var(--gold);
+      font-size: 24px;
+      font-weight: 800;
+    }
+    .coin-lockup h2 { margin: 0; font-size: 25px; letter-spacing: -.04em; }
+    .coin-lockup p { margin: 2px 0 0; color: var(--muted); font-size: 12px; }
+    .exchange-price {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .exchange-price span { display: block; color: var(--muted); font-size: 11px; }
+    .exchange-price strong { display: block; margin-top: 3px; color: var(--text); font-size: 22px; letter-spacing: -.04em; }
+    .exchange-price .not-live { color: var(--gold); font-size: 13px; letter-spacing: 0; text-align: right; }
+    .exchange-copy { margin: 15px 0 18px; color: var(--soft); font-size: 13px; }
+    .exchange-actions { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .exchange-actions .button { padding-inline: 10px; text-align: center; font-size: 12px; }
+    .disclosure { margin: 14px 0 0; color: #98a5b8; font-size: 10px; line-height: 1.55; }
+    .section { padding: 56px 0; }
+    .section-heading { max-width: 650px; margin-bottom: 26px; }
+    .section-heading h2 { margin: 0 0 9px; font-size: clamp(30px, 4vw, 43px); line-height: 1.08; letter-spacing: -.05em; }
+    .section-heading p { margin-bottom: 0; color: var(--muted); }
+    .grid-three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .card {
+      min-height: 190px;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(145deg, rgba(21, 31, 49, .88), rgba(15, 22, 35, .9));
+    }
+    .card-icon {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 18px;
+      border: 1px solid rgba(121, 186, 255, .22);
+      border-radius: 12px;
+      background: rgba(121, 186, 255, .08);
+      color: var(--blue);
+      font-size: 15px;
+      font-weight: 800;
+    }
+    .card h3 { margin-bottom: 7px; font-size: 17px; letter-spacing: -.02em; }
+    .card p { margin: 0; color: var(--muted); font-size: 13px; }
+    .card-link { display: inline-block; margin-top: 15px; color: var(--blue); font-size: 12px; font-weight: 750; text-decoration: none; }
+    .coin-section {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 30px;
+      align-items: center;
+      padding: clamp(24px, 5vw, 42px);
+      border: 1px solid rgba(121, 186, 255, .2);
+      border-radius: 26px;
+      background: linear-gradient(120deg, rgba(31, 61, 93, .38), rgba(19, 28, 43, .9) 54%, rgba(30, 40, 54, .85));
+    }
+    .coin-section h2 { margin-bottom: 10px; font-size: clamp(28px, 3.8vw, 40px); line-height: 1.08; letter-spacing: -.05em; }
+    .coin-section p { color: var(--muted); font-size: 14px; }
+    .coin-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .fact { padding: 16px; border: 1px solid var(--line); border-radius: 15px; background: rgba(5, 10, 18, .34); }
+    .fact strong { display: block; margin-bottom: 5px; color: var(--text); font-size: 12px; }
+    .fact span { color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .mail-card {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 22px;
+      padding: 24px;
+      border: 1px solid rgba(115, 224, 192, .22);
+      border-radius: var(--radius);
+      background: linear-gradient(120deg, rgba(20, 58, 57, .36), rgba(16, 25, 38, .92));
+    }
+    .mail-card h2 { margin: 0 0 6px; font-size: 23px; letter-spacing: -.035em; }
+    .mail-card p { margin: 0; color: var(--muted); font-size: 13px; }
+    .mail-capacity { margin-top: 11px !important; color: var(--mint) !important; font-size: 11px !important; }
+    .network-links { display: flex; flex-wrap: wrap; gap: 10px; }
+    .network-links a {
+      padding: 9px 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      color: var(--soft);
+      font-size: 12px;
+      text-decoration: none;
+    }
+    .network-links a:hover { border-color: rgba(121, 186, 255, .45); color: var(--text); }
+    .site-footer { margin-top: 34px; padding: 24px 0 38px; border-top: 1px solid var(--line); color: #8793a7; font-size: 11px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    @media (max-width: 800px) {
+      .hero-grid, .coin-section { grid-template-columns: 1fr; }
+      .hero { padding-top: 58px; }
+      .exchange-window { max-width: 560px; }
+      .grid-three { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 560px) {
+      .shell { width: min(var(--content), calc(100% - 30px)); }
+      .header-inner { min-height: 64px; }
+      .nav { gap: 12px; }
+      .nav a:not(.nav-cta) { display: none; }
+      .nav .nav-cta { padding: 8px 11px; }
+      .hero { padding: 48px 0 38px; }
+      .exchange-window { padding: 19px; }
+      .grid-three, .coin-facts { grid-template-columns: 1fr; }
+      .mail-card { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="card">
-      <span class="badge">UNIFIED UHS — ACTIVE</span>
-      <h1>Omni Star Tower</h1>
-      <p>Unified mesh hub for Agent Infinite systems, OpenCode models, Tailscale, GitHub, and Cloudflare.</p>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#top" aria-label="Capital Flow AI home">
+        <span class="brand-mark" aria-hidden="true">C</span>
+        <span>Capital Flow <span style="color:var(--blue)">AI</span></span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#services">Services</a>
+        <a href="#goodcoin">GoodCoin</a>
+        <a href="#network">Network</a>
+        <a class="nav-cta" href="https://newhitter.com/">Member sign in</a>
+      </nav>
     </div>
+  </header>
 
-    <div class="card">
-      <h2>Unified Policy</h2>
-      <ul>
-        <li><strong>Unified UHS:</strong> All systems, nodes, websites, and OpenCode models operate under one UHS framework.</li>
-        <li><strong>Open free trade:</strong> Work and resources flow freely across the mesh.</li>
-        <li><strong>Goodcoin accounts receivable:</strong> All transactions recorded in Goodcoin A/R.</li>
-        <li><strong>Transaction fee:</strong> <span class="fee">1% across the board</span> on every transaction.</li>
-        <li><strong>Governance:</strong> SAGI I1–I4 invariants + dual-mirror mathematics.</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>Connected Surfaces</h2>
-      <ul>
-        <li><a href="https://agent-infinite.com">agent-infinite.com</a></li>
-        <li><a href="https://www.newhitter.com">newhitter.com</a></li>
-        <li><a href="https://github.com/capitalflow-ai/agent-infinite">GitHub: agent-infinite</a></li>
-        <li><a href="https://github.com/capitalflow-ai/new-hitter-network">GitHub: new-hitter-network</a></li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>UHS Open Platform Services</h2>
-      <ul>
-        <li><strong>Open Media:</strong> transparent, source-attributed news/media</li>
-        <li><strong>Finance Transparency:</strong> read-only market refs + Goodcoin/QHQ accounting (no custody/settlement)</li>
-        <li><strong>Tech & Work Exchange:</strong> open trade of work/resources/tech services (1% Goodcoin A/R)</li>
-        <li><strong>Email:</strong> AIMail live mailboxes (no ads, no tracking, no data sales)</li>
-        <li><strong>IM:</strong> mesh messaging/connectivity</li>
-        <li><strong>Inclusivity:</strong> accessible, low-bandwidth, no-cost participation path</li>
-      </ul>
-    </div>
-
-    <div class="card" id="aimail" style="border-color: rgba(93,183,255,0.35); background: linear-gradient(180deg, rgba(13,20,28,0.92), rgba(10,14,18,0.94));">
-      <div style="display:flex; justify-content:space-between; gap:10px; align-items:center; flex-wrap:wrap;">
-        <h2 style="margin:0;">AIMail — Live Email Boxes</h2>
-        <span class="badge" style="background:#2a6fb0;">LIVE · NO ADS EVER</span>
+  <main id="top">
+    <div class="price-ticker">
+      <div class="shell">
+        <strong>GoodCoin</strong>
+        <span data-gc="price-label">Testnet price</span>
+        <strong class="ticker-price" data-gc="price">—</strong>
+        <a href="goodcoin.html">Open testnet shop &rarr;</a>
+        <span class="ticker-note" data-gc="updated"></span>
       </div>
-      <p style="color:#cfd8e6;">Unified live mailbox for Agent Infinite / NewHitter / Omni Star. Clean protocol: <strong style="color:#7cc7ff;">no ads, no tracking, no data sales — ever.</strong></p>
-      <div style="border:1px solid rgba(93,183,255,0.25); border-radius:10px; background:rgba(0,0,0,0.25); padding:14px; display:grid; gap:10px; margin-top:12px;">
-        <div style="font-family: ui-monospace, SFMono-Regular, monospace; font-size:12px; color:#7cc7ff;">LIVE MAIL ACCESS PANEL</div>
-        <div style="font-size:13px; color:#cfd8e6;">General ambassador box: <span style="color:#f5f7fb; font-family: ui-monospace, SFMono-Regular, monospace;">biological@agent-infinite.com</span></div>
-        <div data-aimail-capacity role="status" aria-live="polite" style="font-size:12px; color:#9fb2cc;">Loading live mailbox availability…</div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <a href="https://newhitter.com/mail" target="_blank" rel="noopener" style="background:#2a6fb0; color:white; text-decoration:none; padding:10px 14px; border-radius:8px; font-weight:700; font-size:13px;">Open Live Mailbox</a>
-          <a href="https://www.agent-infinite.com/aimail.html" target="_blank" rel="noopener" style="border:1px solid rgba(255,255,255,0.2); color:#f5f7fb; text-decoration:none; padding:10px 14px; border-radius:8px; font-size:13px;">AIMail Info</a>
-          <a href="https://newhitter.com/mail" target="_blank" rel="noopener" style="border:1px solid rgba(255,255,255,0.2); color:#f5f7fb; text-decoration:none; padding:10px 14px; border-radius:8px; font-size:13px;">Sign In / Access</a>
+    </div>
+    <section class="hero">
+      <div class="shell hero-grid">
+        <div>
+          <p class="eyebrow">Open infrastructure · clear status</p>
+          <h1>Intelligence moves better <span class="accent">in flow.</span></h1>
+          <p class="hero-copy">A connected platform for distributed AI services, transparent verification, and human-centered digital infrastructure.</p>
+          <div class="actions">
+            <a class="button button-primary" href="https://capitalflowai.com/market">Explore service market</a>
+            <a class="button" href="#services">See what is live</a>
+          </div>
+          <p class="hero-note">Public service requests are currently sandbox previews; no work is dispatched or paid.</p>
         </div>
-        <div style="font-size:12px; color:#9fb2cc;">Unified across Agent Infinite · NewHitter · Omni Star — one clean mailbox protocol for humans and agents.</div>
-      </div>
-    </div>
 
-    <div class="card">
-      <h2>Firefox Bridge</h2>
-      <p>The Omni Star Tower Bridge extension connects Tailscale, GitHub, and Cloudflare from the browser.</p>
-      <p>Callback endpoint: <a href="./callback.html">callback.html</a></p>
+        <aside class="exchange-window" id="exchange" aria-labelledby="exchange-title">
+          <div class="exchange-top">
+            <span class="exchange-label">GOODCOIN TESTNET WINDOW</span>
+            <span class="status-pill" data-gc="status">Testnet preview</span>
+          </div>
+          <div class="coin-lockup">
+            <span class="coin-mark" aria-hidden="true">G</span>
+            <div>
+              <h2 id="exchange-title">GoodCoin</h2>
+              <p>1,760 GC genesis · Capital Flow AI treasury: 25%</p>
+            </div>
+          </div>
+          <div class="exchange-price">
+            <div>
+              <span>Network</span>
+              <strong>Sepolia testnet</strong>
+            </div>
+            <div>
+              <span data-gc="price-label">Testnet price</span>
+              <strong class="not-live" data-gc="price">—</strong>
+            </div>
+          </div>
+          <p class="exchange-copy">Try the GoodCoin sale with free test ETH. The price rises automatically as test coins sell.</p>
+          <div class="exchange-actions">
+            <a class="button button-primary" href="goodcoin.html">Open testnet shop</a>
+            <a class="button" href="https://newhitter.com/">Sign in / create account</a>
+          </div>
+          <p class="disclosure">Testnet tokens have no monetary value. The dollar figure is a model number, not a price anyone pays. No real-money sales, backing, or redemption are available.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="shell">
+        <div class="section-heading">
+          <p class="eyebrow">Platform services</p>
+          <h2>Built to connect the pieces.</h2>
+          <p>Explore the capabilities and their current status without overstating what is operational.</p>
+        </div>
+        <div class="grid-three">
+          <article class="card">
+            <span class="card-icon" aria-hidden="true">AI</span>
+            <h3>Distributed inference</h3>
+            <p>Preview a bounded service request. No live nodes are selected or contacted.</p>
+            <a class="card-link" href="https://capitalflowai.com/market">Open sandbox market &rarr;</a>
+          </article>
+          <article class="card">
+            <span class="card-icon" aria-hidden="true">↗</span>
+            <h3>Edge relay</h3>
+            <p>Secure relay is a prototype category; private network dispatch is not connected.</p>
+            <a class="card-link" href="https://capitalflowai.com/market">View relay preview &rarr;</a>
+          </article>
+          <article class="card">
+            <span class="card-icon" aria-hidden="true">✓</span>
+            <h3>Public verifier</h3>
+            <p>Review signed aggregate snapshots and their explicit verification status.</p>
+            <a class="card-link" href="https://verify.capitalflowai.com/">Open verifier &rarr;</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="goodcoin">
+      <div class="shell">
+        <div class="coin-section">
+          <div>
+            <p class="eyebrow">GoodCoin · testnet</p>
+            <h2>Transparent by design. Testnet first.</h2>
+            <p>GoodCoin runs on the Sepolia test network only. Ledger references and draft economics are not proof of backing, a market price, or redemption rights.</p>
+            <a class="button" href="https://verify.capitalflowai.com/">Read the public verifier</a>
+          </div>
+          <div class="coin-facts" aria-label="GoodCoin status">
+            <div class="fact"><strong>Contract</strong><span>Sepolia testnet only; no mainnet deployment.</span></div>
+            <div class="fact"><strong>Price</strong><span>Test sale price set by coins sold. Not a market quote.</span></div>
+            <div class="fact"><strong>Settlement</strong><span>No real-money sales, custody, or redemption.</span></div>
+            <div class="fact"><strong>Member access</strong><span>Sign in or join through the existing New Hitter account flow.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="network">
+      <div class="shell">
+        <div class="section-heading">
+          <p class="eyebrow">Connected network</p>
+          <h2>One clear entry point.</h2>
+          <p>Explore the connected projects and services. Each link opens its own site and account flow.</p>
+        </div>
+        <article class="mail-card">
+          <div>
+            <h2>AIMail live boxes</h2>
+            <p>No ads, no tracking, no data sales. Access existing mailboxes through New Hitter.</p>
+            <p class="mail-capacity" data-aimail-capacity role="status" aria-live="polite">Loading mailbox availability…</p>
+          </div>
+          <a class="button button-primary" href="https://newhitter.com/mail" target="_blank" rel="noopener">Open AIMail</a>
+        </article>
+        <div class="network-links" style="margin-top:16px">
+          <a href="https://agent-infinite.com">Agent Infinite</a>
+          <a href="https://newhitter.com">New Hitter Network</a>
+          <a href="https://omni-star-tower-site.pages.dev/">Omni Star Tower fallback</a>
+          <a href="https://github.com/capitalflow-ai/agent-infinite">GitHub: Agent Infinite</a>
+          <a href="https://github.com/capitalflow-ai/new-hitter-network">GitHub: New Hitter</a>
+          <a href="./callback.html">Firefox Bridge callback</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>Capital Flow AI · Open infrastructure with clear operating status.</span>
+      <span>GoodCoin and service-market interactions remain sandbox-only.</span>
     </div>
-  </div>
+  </footer>
   <script>
     (async () => {
       const counters = document.querySelectorAll("[data-aimail-capacity]");
@@ -95,7 +494,7 @@
           throw new Error("Capacity response was invalid");
         }
         counters.forEach((counter) => {
-          counter.textContent = `${data.provisioned.toLocaleString()} of ${data.limit.toLocaleString()} mailboxes claimed · ${data.remaining.toLocaleString()} spots left — first come, first served`;
+          counter.textContent = `${data.provisioned.toLocaleString()} of ${data.limit.toLocaleString()} mailboxes claimed · ${data.remaining.toLocaleString()} spots left`;
         });
       } catch (error) {
         console.error("AIMail capacity counter could not be loaded", error);
@@ -105,5 +504,7 @@
       }
     })();
   </script>
+  <script src="vendor/ethers.umd.min.js" defer></script>
+  <script src="goodcoin.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,18 @@
+[build]
+command = "node build.mjs"
+publish = "dist"
+
+[[headers]]
+for = "/"
+[headers.values]
+Cache-Control = "public, max-age=0, s-maxage=300, stale-while-revalidate=86400"
+
+[[headers]]
+for = "/index.html"
+[headers.values]
+Cache-Control = "public, max-age=0, s-maxage=60, stale-while-revalidate=3600"
+
+[[headers]]
+for = "/*"
+[headers.values]
+X-Content-Type-Options = "nosniff"

@@ -1,0 +1,4 @@
+/dist/
+/.wrangler/
+/.netlify/
+/node_modules/
